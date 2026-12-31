@@ -21,9 +21,19 @@ The later levels are outlines. Give each its own document as design proceeds.
 
 - Keep the keyboard vocabulary small. Reuse movement, jump and a context-sensitive action wherever practical. Introduce a special command only when the level needs it.
 - Show what an action will do before the player commits. Keep any persistent control mode visible in words, with color and graphics as secondary cues.
-- Use low-resolution, pixel-art side-scrolling scenes with readable silhouettes and distinctive scenery. Choose the exact resolution and palette after a visual prototype.
+- Render at **640 × 360** virtual pixels, scaled with nearest-neighbor sampling. Desktop keyboard play comes first. Screen 01 treatment B sets the art direction for the forest planet.
 - Aim for an original, deliberately dated MIDI-style electronic score with an '80s suspense feel. Leave space for dialogue and the film's comic timing.
 - Let a cinematic hand control to the player at a specific dramatic beat. Make it clear when control returns to the film.
+
+### Route readability
+
+**Every apparently traversable path must actually be traversable.** A blocked route must visibly explain its obstacle and open once solved. Reserve the visual cues for ladders, climbable vines and usable platforms for working objects. Keep decorative scenery lower in contrast and saturation. Never paint a receding trail that implies movement into the background in a side view.
+
+Review connected areas in panoramic side elevation before approving isolated screens. Trace every visible approach and return route, then check the moving camera at gameplay scale. Keep collision geometry, usable objects and parallax scenery separate.
+
+### The robot's origin
+
+The robot escaped from a science facility. [Level 1](Level%201/Level1.md#facility-reveal) quietly establishes it across the valley. In Level 3 Lobo locates and enters it. Repeat the final clearing's viewing angle at closer range so the mismatched towers, dome and blinking red beacon reward recognition.
 
 ## Opening line
 
@@ -49,6 +59,10 @@ Each level offers **250,000 points** through criteria suited to its gameplay. A 
 ## Persistent HUD
 
 Show a seven-digit, zero-padded score, remaining lives, elapsed level time and a level-specific status field. Level 1 uses this field for the companion mode.
+
+Style the entire HUD as a single 1980s VCR faceplate across the top of the picture. From left to right, use a silver boxed VHS mark, a seven-digit cyan score, amber heart lamps, a play indicator and cyan counter, then the level status. Use smoked glass and a thin metallic rim. Reserve Hammer's yellow logo for the production splash. Allow for six hearts entering Level 4 and seven lives on the final results screen.
+
+On the forest planet, stack FOLLOW and INDEPENDENT in fixed positions. Illuminate the active label in green or amber respectively and dim the other. Keep both legible at native resolution. Treat the HUD as a fixed overlay drawn once, independent of the camera.
 
 **VCR clock v1** pays tribute to Hammer shooting its films on VHS. Use glowing cyan-green seven-segment digits on recessed black. Count upward in `MM:SS` during play. Freeze timing during cinematics and pauses. Flash **12:00** while paused or idle and restore the actual elapsed time on resume. Keep the display separate from the scoring timer. No countdown or urgency warnings.
 
