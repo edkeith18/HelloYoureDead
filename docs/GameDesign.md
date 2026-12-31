@@ -1,6 +1,6 @@
 # Hello, You're Dead
 
-A **Hammer** game with IvyTronics · [Level 1](Level1.md) · [Decision log](Decisions.md)
+A **Hammer** game with IvyTronics · [Level 1](Level%201/Level1.md) · [Decision log](Decisions.md)
 
 A scout ship goes looking for a missing report. When the scouts fail to return, the Commander must call on the one man he hoped to avoid hiring.
 
@@ -31,10 +31,31 @@ The later levels are outlines. Give each its own document as design proceeds.
 
 Delsin opens the original film with this line. Preserve it verbatim as the prominent teaser poster tagline and as spoken dialogue in the opening cinematic. Prefer the original recording if usable.
 
+## Lives and level restarts
+
+Start a run with **three lives** shared across all four levels. Each level includes avoidable hazards. A player-caused death costs one life. At zero, the run ends immediately. Otherwise restart the current level from the beginning, retaining completed levels and their scores.
+
+Award **1UP** once per level cleared, with a short animation and celebratory sound. This uncapped rule is provisional for playtesting. A flawless player enters Levels 2, 3 and 4 with four, five and six lives respectively. The final award belongs on the results screen. Scripted deaths cost nothing.
+
+## Scoring and Hall of Fame
+
+Each level offers **250,000 points** through criteria suited to its gameplay. A perfect four-level run earns **1,000,000**. Keep completed scores separate from the current attempt.
+
+- Discard all points from a failed attempt, including discoveries. Repeating an easy section cannot accumulate points.
+- A player-caused death permanently forfeits that level's survival bonus for this run. A retry or a 1UP cannot restore it. Later levels still offer their full bonuses.
+- Use a capped exponential time bonus. Fast improvements near the perfect pace earn the largest gains. Finishing slowly never blocks progression. See the [Level 1 scoring model](Level%201/Level1.md#scoring).
+- Rank runs on the shared online **Hammer Hall of Fame**. Show rank, player name, score, level reached, elapsed time and lives left. Tie handling and submission rules remain open.
+
+## Persistent HUD
+
+Show a seven-digit, zero-padded score, remaining lives, elapsed level time and a level-specific status field. Level 1 uses this field for the companion mode.
+
+**VCR clock v1** pays tribute to Hammer shooting its films on VHS. Use glowing cyan-green seven-segment digits on recessed black. Count upward in `MM:SS` during play. Freeze timing during cinematics and pauses. Flash **12:00** while paused or idle and restore the actual elapsed time on resume. Keep the display separate from the scoring timer. No countdown or urgency warnings.
+
 ## Still open
 
-Decide how saves, checkpoints and replay work across levels. Test the visual style, audio treatment and keyboard behavior in a browser before fixing technical specifications.
+Decide how saving and resuming a run work, whether failed attempts count toward elapsed time, and how to display times beyond 99:59. Test the visual style, audio treatment and keyboard behavior in a browser before fixing technical specifications.
 
 ## Documentation
 
-Keep shared principles here, the complete playable design for each level in one Markdown file, and the reasons for major choices in the decision log. Link future artwork using relative paths under `Artwork/Level1/` and the corresponding folder for each later level.
+Keep shared principles here, the complete playable design for each level in one Markdown file, and the reasons for major choices in the decision log. Link future artwork using relative paths under `Level 1/` and the corresponding folder for each later level.
