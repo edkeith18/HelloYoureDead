@@ -70,6 +70,31 @@ Aim for roughly 35 unique screens across four outdoor regions. The main trail le
 
 In Act III, show the waterfall from the basin and let the player follow the stream up to Len's diversion point. Keep the bypass and Zeke's position legible when switching between the two views. The cleared bypass makes the crossing permanent.
 
+### Camera and artwork
+
+Use continuous horizontal and vertical scrolling in a single side-on world. Numbered screens are planning references. Cross their boundaries without cuts or loading. Start with the leader at 35–40% of the viewport when walking right, mirror when walking left, and use a dead zone to suppress jitter. Pan smoothly on character switches, faster over long distances.
+
+Prototype scroll rates relative to the terrain. HUD 0%, sky 5%, distant facility and mountains 10%, canopy 25%, middle vegetation 50%, playable objects 100%, foreground foliage 120%. Keep foreground leaves clear of clues. Build reusable layers and terrain tiles rather than joining flattened mockups. Try 32-pixel tiles and 64-pixel explorers at 640 × 360 before locking scale.
+
+Use Screen 01 treatment B's mid-1990s VGA look. Frame the bright grassy trail with saturated ferns, orange fiddleheads and gnarled trees against hazy turquoise flat-topped canopies. Carry landmarks across viewport edges. Intertwined vines with red flowers indicate Len can cut them. Keep climbable vines visually distinct. A seedling emblem identifies agricultural equipment.
+
+### Route plan
+
+The first map uses roughly 25 screen widths and up to four elevations. Numbers are locations, not a required visit order. Optional artifact loops rejoin the main route. Do not let shortcuts bypass unsolved puzzles.
+
+| Act and light | Working layout |
+| --- | --- |
+| I · Golden sunlight | 01 Sunlit Clearing → 02 Overgrown Trail → 03 Survey Clearing → 05 Narrow Ravine → 06 Fallen Timber. Optional 04 Fern Gully below the trail. |
+| II · Vivid greens and turquoise | 07 Giant Fern Valley → 08 Diverted Spring → 09 Flowering Ascent → 11 Balanced Timber → 12 Fruit Grove → 13 Grazing Grounds → 15 Dry Basin → 16 River Crossing. Detour above to 10 Upper Canopy for Hawaiian pants or below to 14 Abandoned Nest for action figures. |
+| III · Violet shadows | 17 Darkening Forest → 18 Agricultural Station and 19 Overhead Canopy → 20 Crystal Grove and 21 Reflecting Ridge → 23 West, 24 Upper and 25 East Lookouts → 27 Waterfall Basin, 28 Upper River and 29 Exposed Rock Face. Hide the sunglasses in 22 Hidden Alcove and the box of feet in 26 Supply Cache. |
+| IV · Silver and blue-black | 30 Silent Grove → 31 Recording Station and 32 Chronology Terminal → 33 Power Junction → 34 Transmission Array → 35 Final Clearing. Keep this stretch free of collectibles. |
+
+**03–05 geometry.** From the three mounds, walk across an intact plank bridge or descend either of its two ladders into 04. Place the skateboard below the normal camera view between the ladders. Climb out at either end. A solid rock wall separates the lower trail from 05. The broken crossing farther east requires Len's rope. Keep the gap safe until solved. No path leads into the background.
+
+### Facility reveal
+
+Show a faint red beacon through foliage at 27–29, one tower at 30, glimpses between trunks at 31–32 and an industrial silhouette at 33–34. At 35 open the view across a misty valley to two asymmetrical towers, a dome and angular buildings with sparse lit windows. The red beacon blinks slowly. Keep the facility distant and inaccessible, with no route, objective, explanatory dialogue or map label. The agricultural transmitter stays in the foreground.
+
 ## The four acts
 
 | Act | Puzzles | Estimated solving time |
@@ -92,7 +117,7 @@ The trail vanishes behind woven stems. Show Len's cut prompt at the thicket. Use
 
 **2. The Buried Signal · Zeke · 1 minute**
 
-Several mounds look alike. Scan them to locate a buried agricultural monitor. Uncover it and copy a partial jungle survey to Zeke's map. This is the first hint of a network spread across the forest.
+Three mounds look alike. Randomly choose exactly one to contain the device at the start of each level attempt. Keep that choice fixed across rescans, camera movement and character switches. Zeke uses E to scan each mound to locate a buried agricultural monitor. Uncover it and copy a partial jungle survey to Zeke's map. This is the first hint of a network spread across the forest.
 
 **3. The Broken Bridge · Len · 30 seconds**
 
@@ -211,8 +236,8 @@ Return to the film's dialogue, preferably using the original voices. Zeke pauses
 
 ## Next design pass
 
-- Map roughly 35 unique screens as a starting estimate. Establish elevations, puzzle boundaries, return routes, sight lines shortcuts and all five artifact locations.
+- Next, draw 05–07 in one side elevation. Connect the repaired ravine to Fallen Timber and the first separation. Verify that 06 teaches cooperation safely and both explorers can reach 07.
 - Define access to the map and mission log, assisted movement, blocked reunion feedback and the exact clues for puzzles 10 and 13.
 - Prototype the first separation and waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
-- Choose a visual reference screen, then add numbered mockups from this document's folder here. Character artwork can wait.
+- Test 03–05 at gameplay zoom. Show the ladder entrances before revealing the skateboard. Verify the cuttable vines and both climbable ladders read clearly in motion.
 - Test the shift from jungle ambience to silence, scanner sounds, mode cues and the transition into the original dialogue.
