@@ -1,6 +1,6 @@
 # Level 1 — The Forest Planet
 
-[Game design](GameDesign.md) · [Decisions](Decisions.md) · [Controls](#controls) · [Puzzle sequence](#the-four-acts) · [Ending](#ending)
+[Game design](../GameDesign.md) · [Decisions](../Decisions.md) · [Controls](#controls) · [Puzzle sequence](#the-four-acts) · [Hazards](#hazards) · [Scoring](#scoring) · [Ending](#ending)
 
 **Mission** — Find the source of an agricultural distress signal and discover why the forest planet has gone silent for four mektons.
 
@@ -23,9 +23,9 @@ Delsin's first line must feature prominently in the intro and teaser poster. Kee
 
 ## What the player can count on
 
-- A player can step away at any point without losing progress or missing an opportunity. Nothing requires a countdown, a precise landing, rapid input or simultaneous keys.
+- Pause at any time to stop the clock. Taking time to think never puts an explorer in danger. Nothing requires a countdown, a precise landing, rapid input or simultaneous keys.
 - Allow generous interaction areas. Assist jumps and automatically complete solved crossings. Water, heights and wildlife pose reasoning problems only.
-- Keep every attempt reversible or safely repeatable. Tools never run out. No playable action can kill or permanently strand an explorer.
+- Tools never run out. Ordinary mistakes are reversible. Only the five warned decisions below can cost a life. Never leave an explorer permanently stranded.
 - Record useful clues and readings in Zeke's map or log. Let the player review them at leisure.
 - Show the result of a remote action. If a route changes downstream, give the player a visual cue there and a way to return.
 - Test each puzzle with either explorer leading on entry. A solved route must work for both explorers in Follow mode.
@@ -63,6 +63,12 @@ Use a single press of E to begin sustained work such as lifting a trunk. The act
 Always display **FOLLOW** or **INDEPENDENT** in full. Proposed treatment uses an opaque upper-right panel, green linked figures for Follow and amber separated figures for Independent. Show a brief message naming the companion and his action when the mode changes.
 
 Prototype a half-second hold with a progress bar. Releasing early switches once. Reaching the threshold toggles once, and releasing afterward does nothing. Ignore key repeat. A mode change is never time-critical. Test Tab handling with the game focused and preserve a way to leave keyboard capture.
+
+## Geography — B+
+
+Aim for roughly 35 unique screens across four outdoor regions. The main trail leads east. Within each act, connect multiple elevations with looping paths, optional discoveries and shortcuts opened by solving puzzles. Zeke's map automatically records explored routes. Use natural boundaries and never require a return to an earlier act. Give explorers a chance to finish side paths before leaving.
+
+In Act III, show the waterfall from the basin and let the player follow the stream up to Len's diversion point. Keep the bypass and Zeke's position legible when switching between the two views. The cleared bypass makes the crossing permanent.
 
 ## The four acts
 
@@ -122,7 +128,7 @@ The canopy thickens and wildlife sounds recede. Damage to the monitoring network
 
 **9. The Solar Collector · Both · 2 minutes**
 
-Zeke finds an intact station with an exhausted battery. Trace the shadow over its collector. Len clears the obstructing growth. The revived station plays an incomplete transmission.
+Zeke finds a drained battery and a loose lead on a live circuit. Read the voltage, isolate the circuit and reconnect the lead. Len clears the shadowing vegetation. Restore power. The revived station plays an incomplete transmission.
 
 **10. The Echo · Zeke · 2 minutes**
 
@@ -152,14 +158,61 @@ The station stores reports in local time units. Compare the log's time scale wit
 
 The transmitter comes online. Display **MISSION ACCOMPLISHED** and let the player register success before Zeke notices the energy surge.
 
+## Hazards
+
+Act I is safe. In Acts II–IV, warn the player before a deliberate lethal action and offer a safe way to back out. Walking, waiting, switching explorers and automatic following never trigger death. Neither explorer needs a timed rescue.
+
+| Puzzle | Warning and fatal choice | Safe solution |
+| --- | --- | --- |
+| 5 · Thirsty Plant | The scanner flags a bulging toxic pod. Cutting it releases poison. | Move the stones to water the roots. |
+| 7 · Sleeping Giant | A warning growl greets a close approach. Physically disturbing the animal provokes a fatal attack. | Lure it away with fruit. |
+| 9 · Solar Collector | The meter shows live voltage. Reconnecting the lead now causes electrocution. | Isolate power and verify zero voltage first. |
+| 12 · Waterfall | Show Zeke beneath the falls before Len manually releases the diversion. Releasing it drowns Zeke. | Wait until the bypass holds or move Zeke clear. A Follow request cannot release the branch automatically. |
+| 14 · Last Transmission | Diagnostics flag a mismatch with the recovered record. Forcing activation causes a fatal discharge. | Adjust settings freely, verify the match, then activate both controls. |
+
+Show a brief contextual epitaph, deduct one shared life and apply the [restart rules](../GameDesign.md#lives-and-level-restarts). Both explorers restart together at the beginning if lives remain.
+
+> LEN HAS EXPIRED. Apparently, the pod was pressurized.
+
+> ZEKE HAS EXPIRED. Electricity remains surprisingly effective on the forest planet.
+
+## Scoring
+
+| Award | Calculation | Maximum |
+| --- | --- | ---: |
+| Act I | Puzzles 1–4 at 2,500 each | 10,000 |
+| Act II | Puzzles 5–8 at 6,000 each | 24,000 |
+| Act III | Puzzles 9–12 at 10,000 each | 40,000 |
+| Act IV | Puzzle 13 at 11,000 and puzzle 14 at 15,000 | 26,000 |
+| Exploration | Five unique artifacts at 5,000 each | 25,000 |
+| Survival | No player-caused death on this level across all attempts | 25,000 |
+| Time | Exponential bonus | 100,000 |
+| **Total** | | **250,000** |
+
+Award each puzzle and artifact once per attempt. On death discard attempt points and reset collections. The survival award stays lost for this level. A clean retry can therefore earn at most 225,000.
+
+For elapsed gameplay minutes `t`, test `floor(100000 × exp(-k × max(0, t - T)))`. The illustrative values `T = 8` minutes and `k = 0.12` per minute are provisional. Measure the fastest reproducible route with all five artifacts before setting the full-bonus threshold. Use unrounded elapsed time. There is no timeout.
+
+### Hammer artifacts
+
+Hide each item in a distinct optional area accessible without precision movement. Either explorer can collect it. Play a short sound, show a close-up with the production title underneath and update the counter, for example **HAMMER ARTIFACTS 3/5**. All five are needed for perfection. Ed will supply reference assets.
+
+| Artifact | Hammer production |
+| --- | --- |
+| Skateboard | *Sidewalk Surphin' Mania* |
+| Hawaiian pants | *Vacation Hell* |
+| Pair of action figures | *The Adventure Team* |
+| Punk sunglasses | *Rap Master Seuss* |
+| Box with mannequin feet | *Greg's 18th birthday* |
+
 ## Ending
 
-Return to the film's dialogue, preferably using the original voices. Zeke pauses over his instrument. The robot materializes, kills Zeke, then kills Len and disappears. Fade to black and show **LEVEL 1 COMPLETE**. Advance the story without a failure screen or retry prompt.
+Return to the film's dialogue, preferably using the original voices. Zeke pauses over his instrument. The robot materializes, kills Zeke, then kills Len and disappears. Fade to black and show **LEVEL 1 COMPLETE**. Bank the level score and award one 1UP. Neither scripted death affects lives or survival points. Advance without a retry prompt.
 
 ## Next design pass
 
-- Map roughly 35 unique screens as a starting estimate. Establish elevations, puzzle boundaries, return routes, sight lines and checkpoint locations.
+- Map roughly 35 unique screens as a starting estimate. Establish elevations, puzzle boundaries, return routes, sight lines shortcuts and all five artifact locations.
 - Define access to the map and mission log, assisted movement, blocked reunion feedback and the exact clues for puzzles 10 and 13.
 - Prototype the first separation and waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
-- Choose a visual reference screen, then add numbered mockups from `Artwork/Level1/` here. Character artwork can wait.
+- Choose a visual reference screen, then add numbered mockups from this document's folder here. Character artwork can wait.
 - Test the shift from jungle ambience to silence, scanner sounds, mode cues and the transition into the original dialogue.
