@@ -4,18 +4,44 @@
 
 A single 1,920-pixel trail through the clearing, overgrown ridge and Fallen Timber. The yellow pointer marks the explorer you control. Head right and climb the gold vines. You can return all the way to the clearing.
 
-## Build and play on macOS
+## Local development on macOS
 
 Use PowerShell 7, the .NET 10 SDK (tested with 10.0.400), Python 3 and a desktop browser. From the repository root run
 
 ```powershell
 dotnet restore ./Jungle.csproj
-dotnet publish ./Jungle.csproj -c Release --no-restore -p:UseSharedCompilation=false
-$site = Resolve-Path ./bin/Release/net10.0/publish/wwwroot
+dotnet publish ./Jungle.csproj -c Debug --no-restore -p:UseSharedCompilation=false
+$site = Resolve-Path ./bin/Debug/net10.0/publish/wwwroot
 python3 -m http.server 8175 --bind 127.0.0.1 --directory "$site"
 ```
 
-Visit [the game](http://127.0.0.1:8175/) and click the scene if focus is elsewhere. Ctrl+C stops the local server. For deployment, copy the contents of that wwwroot folder including _framework into the site root or any subfolder. Serve index.html over HTTP(S), with a trailing slash on directory URLs, JavaScript MIME types and application/wasm for .wasm. The relative base URL follows the folder. No build tools, API or server game logic are needed on the host.
+Visit [the game](http://127.0.0.1:8175/) and click the scene if focus is elsewhere. Ctrl+C stops the local server. Repeat the publish command after edits and refresh the page. The local game uses the same relative asset URLs as production.
+
+## Release build
+
+Run these PowerShell commands from a clean checkout with the .NET 10 SDK.
+
+```powershell
+dotnet restore ./Jungle.csproj
+dotnet publish ./Jungle.csproj -c Release --no-restore -p:UseSharedCompilation=false -p:DebugType=None -p:DebugSymbols=false
+$site = Resolve-Path ./bin/Release/net10.0/publish/wwwroot
+```
+
+For deployment, copy the contents of that wwwroot folder including _framework into the site root or any subfolder. Serve index.html over HTTP(S), with a trailing slash on directory URLs, JavaScript MIME types and application/wasm for .wasm. The relative base URL follows the folder. No build tools, API or server game logic are needed on the host.
+
+## GitHub Pages
+
+Expected public address after deployment is [https://edkeith18.github.io/HelloYoureDead/](https://edkeith18.github.io/HelloYoureDead/).
+
+1. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. This repository already uses that setting. Keep Actions enabled and allow the official GitHub actions. If the github-pages environment has deployment protection rules, allow Main.
+2. Bring the workflow and game into **Main** when ready. Every push to Main, including a squash merge, triggers [deploy.yml](.github/workflows/deploy.yml). For a manual redeploy after the workflow reaches the default branch, open **Actions → Deploy game to GitHub Pages → Run workflow** and select **Main**. Other refs fail before checkout.
+3. Check the build and deployment jobs in Actions. A failed build, file check or upload blocks deployment. A successful deploy links to the published environment.
+
+Each run builds on a fresh Ubuntu runner with read-only repository access. Only the Release wwwroot directory becomes the Pages artifact. A separate job uses GitHub's built-in token and OIDC with Pages write and ID-token write permissions. No custom secrets or publishing branch are needed. Runs for Main share a concurrency group. A newer push can replace a pending run while an active deployment finishes.
+
+The relative base (./) resolves the WebAssembly runtime, modules and PNGs beneath /HelloYoureDead/ or the local server root. Styles are inline, fonts are system fonts, and JavaScript draws the characters and synthesizes audio locally.
+
+## Controls
 
 | Control | Action |
 | --- | --- |
