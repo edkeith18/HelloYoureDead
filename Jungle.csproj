@@ -6,4 +6,17 @@
 <RuntimeFrameworkVersion>10.0.11</RuntimeFrameworkVersion>
 </PropertyGroup>
 <ItemGroup><PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.11" /></ItemGroup>
+<!-- Stamp both local builds and the published prototype once, in UTC. -->
+<Target Name="GenerateBuildStamp" BeforeTargets="CoreCompile">
+  <PropertyGroup>
+    <_StampSource>$(IntermediateOutputPath)BuildStamp.g.cs</_StampSource>
+    <_BuildUtc>$([System.DateTime]::UtcNow.ToString('yyyy-MM-dd HH:mm'))</_BuildUtc>
+  </PropertyGroup>
+  <WriteLinesToFile File="$(_StampSource)" Overwrite="true" WriteOnlyWhenDifferent="true"
+    Lines="internal static class BuildStamp { internal const string Utc = &quot;$(_BuildUtc) UTC&quot;%3B }" />
+  <ItemGroup>
+    <Compile Include="$(_StampSource)" />
+    <FileWrites Include="$(_StampSource)" />
+  </ItemGroup>
+</Target>
 </Project>
