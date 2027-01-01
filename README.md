@@ -2,7 +2,9 @@
 
 ![Sunlit Clearing](screenshots/start.png)
 
-A single 1,920-pixel trail through the clearing, overgrown ridge and Fallen Timber. The yellow pointer marks the explorer you control. Head right and climb the gold vines. You can return all the way to the clearing.
+**Level 1 demo · Screens 01–11.** Follow the trail east from Sunlit Clearing through Balanced Timber. The yellow arrow marks the explorer you control. Len wears sand-colored field clothes and handles heavy work. Zeke wears a dark blazer and scans equipment. Read the prompts at the bottom of the game.
+
+Six puzzles award 22,000 points. Explore below the plank bridge and above the flowering ascent for two optional Hammer Props worth 5,000 each. The Movie Bag shows five slots for the full level. Bring both scouts across the final ledge to see your results.
 
 ## Local development on macOS
 
@@ -46,11 +48,11 @@ The relative base (./) resolves the WebAssembly runtime, modules and PNGs beneat
 | Control | Action |
 | --- | --- |
 | Left / Right | Walk |
-| Up / Down | Approach and climb or descend near a vine |
+| Up / Down | Approach and climb or descend at ladders, gold vines or unfolded leaves |
 | Space | Jump with automatic landing on the trail. Use arrows to travel |
 | E | Start or release an interaction |
 | Tap Tab | Switch explorer |
-| Hold Tab for 500 ms | Toggle Follow / Independent |
+| Hold Tab for 500 ms | Toggle FOLLOW ON / FOLLOW OFF (or click the slider) |
 | Escape | Pause and release keyboard focus, or resume |
 | R | Restart |
 | F3 | Frame interval, FPS, explorer and world position |
@@ -59,26 +61,23 @@ The relative base (./) resolves the WebAssembly runtime, modules and PNGs beneat
 
 Sound starts on a keyboard or pointer gesture. The second explorer follows automatically. Independent mode lets you leave either explorer anywhere, including partway up a vine.
 
-<details><summary>Fallen Timber walkthrough</summary>
+<details><summary>Puzzle help</summary>
 
-Bring both explorers to the fallen tree. Select Len (red shirt), hold Tab to separate, then press E. Len walks into place and braces the log indefinitely. Tap Tab and take Zeke right to the vine. Press E and let him finish pulling. Switch to Len and press E to settle the log. Hold Tab to reunite, walk right, climb and continue right until both are up.
+1. Use Len’s machete at the red flowers.
+2. Scan the mounds with Zeke. Use E again at the signal to copy the survey. The location changes between attempts.
+3. Have Len secure the rope at the near post. Walk onto the line to cross automatically.
+4. Turn Follow off. Len lifts the trunk with E. Switch to Zeke, approach the gold vine and press E. Switch back and release the trunk with E. Turn Follow on and climb.
+5. Investigate the spring west of the wilted plant. Use Len to rearrange the stones. Climb the leaves.
+6. Turn Follow off. Have Len weigh down the trunk with E. Walk Zeke to the upper ledge and press E to lower the vine. Switch to Len, release with E, regroup and climb. Continue right.
 
-![Bracing the tree](screenshots/brace.png)
-![Upper trail](screenshots/summit.png)
+Holds have no deadline. If the other scout is far away, turn Follow on and allow time for the return trip before separating again.
 </details>
 
-## Implementation
+## Implementation and limits
 
-- .NET 10 Blazor WebAssembly hosts the C# simulation. The browser invokes a synchronous batch of 60 Hz ticks per animation frame. Elapsed fractions carry over. A 250 ms cap discards long stalls such as background tab suspension. Blazor starts the runtime and exposes interop. Canvas 2D draws the frame without a component render cycle.
-- Program.cs separates Trail, Explorer, Expedition and the JS boundary. Distance along a route includes vertical segments. Mapping that distance to world coordinates gives collision limits, a shared height profile for drawing terrain, and a reversible route for companions. The unsolved gate clamps both travelers. Expedition owns the two persistent interactions, prompts and reunion rules.
-- wwwroot/main.js handles focus, keys, simulation scheduling and a time-based camera. world.js decodes the PNGs into reusable canvases, caches the terrain strip and composites sky, mesas, canopy, trees, terrain and ferns at 5, 10, 25, 50, 100 and 120 percent. The three distant layers use feathered bands of the same panorama. Rendering uses integer positions and nearest-neighbor output at the largest fitting whole multiple of 640 × 360, with fractional downscaling for small windows.
-- actors.js uses discrete keyed poses and pixel drawing, mirrored by facing. Walking advances at 12 frames/s, breathing at about 6.7 and ambient motion at 10. Replace actor() with atlas blits using the same pose inputs. hud.js draws the fixed faceplate and keeps the paused display on a separate clock. audio.js synthesizes original filtered noise, wildlife calls and action cues through Web Audio. Samples can replace its voices independently.
+The .NET 10 WebAssembly simulation runs at 60 ticks per second. The main route includes vertical segments. Two reversible branches connect pairs of ladders or vines. Canvas 2D draws the scrolling jungle, keyed character poses and VCR display at 640 × 360. [Art notes](Art.md) describe the original forest assets. The development timestamp is compiled in UTC.
 
-## Art production and limits
-
-[Prompt record](Art.md) covers the built-in image generator. forest.png supplies alpha-cut trees, vista.png supplies the atmospheric distance and bank.png contains the grass shelf, trunk and fern. Cropping, downsampling and assembly happen locally. The terrain is rebuilt column by column from collision data. The explorers, vines, light motes and instrument panel are drawn in code.
-
-The generated banks give strong color and texture quickly. Repeated trees and mirrored ground become familiar after a few screens. For a full game, budget for separate silhouettes at each depth, palette and scale guides, hand-cleaned tile joins, unique landmarks and artist-authored character sheets. The current explorers have simpler shading than the forest and can overlap while trading places. The single route handles this puzzle well. Branching paths would need an explicit graph. Jumping is a safe hop and there are no gaps. The two-digit minutes wrap after 99. Score and hearts are fixed. The mute preference lasts for the page session.
+This desktop keyboard demo stops at Screen 11. Props use temporary art. The survey is represented by an on-screen clue. There is no browsable map, save system, life loss, extra life, time bonus, leaderboard or cinematic sequence. Hazards are harmless and lives stay at three. The clock wraps after 99:59. Audio is synthesized locally.
 
 ## Verification
 
@@ -98,4 +97,4 @@ node tests/simulation.cjs
 node tests/render.cjs
 ```
 
-Headless Chromium on macOS averaged 16.57 ms per frame during a 120-frame opening sample (about 60 FPS). The real-time keyboard test took Zeke to the obstacle, completed the puzzle and returned both explorers to the west boundary. The simulation test covers Len leading and 36,000 ticks of unattended bracing. The rendering test drives synthetic animation timestamps at 30, 60 and 120 Hz, compares travel, checks the flashing clock and captures the route. These are functional checks. Sustained minimum FPS, Safari, Edge, physical fullscreen keys and subjective audio balance remain unverified.
+The tests cover real keyboard and slider input, simulated route completion through WebAssembly, backtracking, both collectibles, restart, frame pacing, paused clock and build stamp. They do not test live Pages deployment or other browsers.
