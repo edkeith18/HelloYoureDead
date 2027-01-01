@@ -48,21 +48,29 @@ Both can move, run, jump, climb, swim, carry objects and operate simple mechanis
 | Space | Jump with assistance |
 | E | Use the active explorer's appropriate tool or perform the indicated action |
 | Tab, tap | Switch explorer and move the camera to him. Preserve the current mode. |
-| Tab, hold | Toggle Follow and Independent. Keep control of the same explorer. |
+| Tab, hold | Toggle FOLLOW ON / FOLLOW OFF. Keep control of the same explorer. |
+| Click the HUD slider | Toggle Follow once, retaining the active explorer. |
 
 Use a single press of E to begin sustained work such as lifting a trunk. The action persists while the other explorer moves. Provide a clear release action. Never require holding E while pressing Tab.
 
 ### Companion behavior
 
-**FOLLOW** is the default. The inactive explorer follows the leader across all available terrain. Tapping Tab exchanges their roles.
+**FOLLOW ON** is the default. The inactive explorer follows the leader across all available terrain. Tapping Tab exchanges their roles.
 
-**INDEPENDENT** leaves each explorer where the player last placed him, including any ongoing work. Switching moves the camera between them. Returning to Follow calls the companion along a traversable route. If releasing an action would trap someone, explain what still needs securing and keep the explorers safely separated.
+**FOLLOW OFF** leaves each explorer where the player last placed him, including any ongoing work. Switching moves the camera between them. Returning to Follow calls the companion along a traversable route. If releasing an action would trap someone, explain what still needs securing and keep the explorers safely separated.
 
 ### Visible feedback
 
-Always display **FOLLOW** or **INDEPENDENT** in full. Proposed treatment uses an opaque upper-right panel, green linked figures for Follow and amber separated figures for Independent. Show a brief message naming the companion and his action when the mode changes.
+Use the [approved VCR panel](../GameDesign.md#persistent-hud). Keep the yellow pointer above the controlled explorer. The slider reports the companion setting. The pointer reports who moves.
 
-Prototype a half-second hold with a progress bar. Releasing early switches once. Reaching the threshold toggles once, and releasing afterward does nothing. Ignore key repeat. A mode change is never time-critical. Test Tab handling with the game focused and preserve a way to leave keyboard capture.
+| Input | Expected result |
+| --- | --- |
+| Release Tab before 500 ms | Switch explorer once. Leave the slider and label alone. |
+| Hold Tab for 500 ms | Toggle once at the threshold. Ignore repeat events and the eventual release. |
+| Click the slider | Use the same toggle logic as a completed hold. |
+| Request Follow while a brace is essential | Keep the brace and FOLLOW OFF. Explain how to secure the route. Never release a hazard automatically. |
+
+During a hold, show slight pressure on the cap. On a successful toggle snap it to the other stop and play one mechanical click when sound is enabled. Synchronize the position, digital label and brief transition message. Use exactly **FOLLOW ON** or **FOLLOW OFF** for the message. Remove character-name announcements such as “Len stays here” and reserve “Independent” for internal use. Test both inputs with either explorer active and at native resolution.
 
 ## Geography — B+
 
@@ -125,7 +133,7 @@ A collapsed bridge leaves anchors on opposite banks. Use Len's rope at the near 
 
 **4. The First Separation · Both · 1 minute**
 
-A fallen trunk pins a climbing vine. Enter Independent mode, have Len lift the trunk, then tap Tab so Zeke can pull the vine free. The vine stays available. Release the trunk, regroup and climb.
+A fallen trunk pins a climbing vine. Turn Follow off, have Len lift the trunk, then tap Tab so Zeke can pull the vine free. The vine stays available. Release the trunk, regroup and climb.
 
 ### Act II — The Living Forest
 
