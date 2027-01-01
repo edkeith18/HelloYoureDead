@@ -9,7 +9,8 @@ function resize(){
 }
 onresize=resize;resize()
 const ready=new Promise(resolve=>window.jungleReady=resolve)
-await Promise.all([Blazor.start(),ready])
+const [,buildUtc]=await Promise.all([Blazor.start(),ready])
+const buildLabel='Build date: '+buildUtc
 const call=(name,...args)=>DotNet.invokeMethod('Jungle',name,...args)
 const paint=await jungle(c,call('Terrain'))
 let keys=new Set(),tab=null,paused=false,debug=false,cam=0,last=performance.now(),debt=0,mean=16.67,s
@@ -78,6 +79,17 @@ function frame(now){
  }
  paint(s,Math.round(cam))
  hud(c,s,{paused,now,muted:audio.muted,progress:tab===null?0:(now-tab)/500,stats:debug&&Math.round(1000/mean)+' FPS   '+mean.toFixed(1)+' ms'})
+ // Temporary development overlay. Draw after the HUD, below the hint strip.
+ c.save()
+ c.font='10px monospace'
+ c.textAlign='right'
+ c.textBaseline='alphabetic'
+ const w=Math.ceil(c.measureText(buildLabel).width)
+ c.fillStyle='rgba(4,10,16,0.78)'
+ c.fillRect(canvas.width-w-10,canvas.height-13,w+8,12)
+ c.fillStyle='#e5edf1'
+ c.fillText(buildLabel,canvas.width-6,canvas.height-4)
+ c.restore()
  requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
