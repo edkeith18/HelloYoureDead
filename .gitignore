@@ -1,2 +1,5 @@
 # macOS Finder metadata
 .DS_Store
+/bin/
+/obj/
+/node_modules/
