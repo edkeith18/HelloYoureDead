@@ -60,9 +60,17 @@ Each level offers **250,000 points** through criteria suited to its gameplay. A 
 
 Show a seven-digit, zero-padded score, remaining lives, elapsed level time and a level-specific status field. Level 1 uses this field for the companion mode.
 
-Style the entire HUD as a single 1980s VCR faceplate across the top of the picture. From left to right, use a silver boxed VHS mark, a seven-digit cyan score, amber heart lamps, a play indicator and cyan counter, then the level status. Use smoked glass and a thin metallic rim. Reserve Hammer's yellow logo for the production splash. Allow for six hearts entering Level 4 and seven lives on the final results screen.
+**Approved 2027-01-01.** Keep the smoked-glass VCR faceplate fixed above the scrolling world. Use the top 40 pixels of the 640 × 360 viewport. The reference shows both states of the same panel.
 
-On the forest planet, stack FOLLOW and INDEPENDENT in fixed positions. Illuminate the active label in green or amber respectively and dim the other. Keep both legible at native resolution. Treat the HUD as a fixed overlay drawn once, independent of the camera.
+![HAMMER faceplate with the slider up for Follow On and down for Follow Off](HUD.svg)
+
+- **Badge.** Use the leftmost 86 pixels for bold yellow HAMMER on black. Center the word between matching bands of diagonal yellow-and-black stripes. This badge contains only HAMMER. Keep the Hammer and IvyTronics production credits elsewhere.
+- **Readouts.** Moving right, show seven cyan score digits, amber heart lamps, a play indicator and the cyan-green time counter. Three hearts illustrate the starting state. Accommodate six lives during play and seven on the results screen.
+- **Status.** Place the Level 1 switch immediately before its single digital label. Keep sound and fullscreen at the far right. Keep the score and timer stationary when the label changes.
+- **Switch.** A small flat cylinder with a dark cap and silver rim slides vertically in a recessed metal plate. Aim for the appearance of roughly 1/16 inch of projection. The cap travels straight between two stops without tilting or extending past the faceplate.
+- **States.** Up displays green **FOLLOW ON**. Down displays amber **FOLLOW OFF**. Show only the current state. Position and text must distinguish the states even without color. See [Level 1 controls](Level%201/Level1.md#controls) for behavior.
+
+The diagram fixes layout and state semantics. Use the game's digital type and seven-segment rendering for the final readouts.
 
 **VCR clock v1** pays tribute to Hammer shooting its films on VHS. Use glowing cyan-green seven-segment digits on recessed black. Count upward in `MM:SS` during play. Freeze timing during cinematics and pauses. Flash **12:00** while paused or idle and restore the actual elapsed time on resume. Keep the display separate from the scoring timer. No countdown or urgency warnings.
 
