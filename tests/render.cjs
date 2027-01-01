@@ -1,0 +1,51 @@
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
+ const p=await browser.newPage({viewport:{width:640,height:360}})
+ await p.addInitScript(()=>{
+   const raf=window.requestAnimationFrame
+   window.requestAnimationFrame=cb=>{
+     if(cb.name!=='frame')return raf.call(window,cb)
+     window.paint=cb
+   }
+ })
+ await p.goto('http://127.0.0.1:8175/wwwroot/')
+ await p.waitForFunction(()=>!!window.paint)
+ const run=(frames=1,hz=60)=>p.evaluate(([n,hz])=>{
+  window.t??=performance.now()
+  while(n-->0)paint(window.t+=1000/hz)
+  return DotNet.invokeMethod('Jungle','Frame',0,0,0,'')
+ },[frames,hz])
+ const key=p.keyboard, shot=name=>p.screenshot({path:'screenshots/'+name+'.png'})
+ await run();await shot('start')
+ for(let hz of [30,60,120]){
+  await key.press('r');await key.down('ArrowRight')
+  let state=await run(hz*3,hz)
+  await key.up('ArrowRight')
+  assert(Math.abs(state[5][0]-404)<=1)
+ }
+ await key.press('Escape')
+ let paused=await run()
+ let clock=()=>p.evaluate(()=>document.querySelector('canvas').getContext('2d').getImageData(358,9,78,22).data.filter((v,i)=>i%4===1&&v>200).length)
+ let a=await clock()
+ assert.deepEqual(await run(30),paused)
+ let b=await clock()
+ assert(a!==b&&a*b===0)
+ await key.press('Escape');await key.press('r')
+ async function move(k,frames){
+  await key.down(k);await run(frames,30);await key.up(k);await run(24)
+ }
+ await move('ArrowRight',300);await shot('trail')
+ await move('ArrowUp',40);await move('ArrowRight',450)
+ await key.down('Tab');await run();await key.up('Tab')
+ await key.press('e');await run(210);await key.press('Tab');await run(90)
+ await shot('brace')
+ await key.press('e');await run(140)
+ await key.press('Tab');await key.press('e')
+ await key.down('Tab');await run();await key.up('Tab')
+ await move('ArrowRight',100);await move('ArrowUp',70);await move('ArrowRight',75)
+ assert((await run())[10]);await shot('summit')
+ console.log('30/60/120 Hz, pause flash and traversal passed')
+ await browser.close()
+})().catch(e=>{console.error(e);process.exit(1)})
