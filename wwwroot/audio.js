@@ -24,7 +24,23 @@ const cues={swap:[790,1540,.13,.05],button:[2200,330,.09,.22,true],lift:[120,310
 export function play(name){if(cues[name])voice(...cues[name])}
 export function listen(s,last){
  play(s[8])
+ if(s[8]==="prop")trumpet()
+ const x=s[5+s[1]][0]
+ if(last&&x>3000&&x<4150&&Math.floor(s[0]/60)>Math.floor(last[0]/60))voice(1900,900,2,.12,true)
+ if(last&&x>3000&&Math.floor(s[0]/311)>Math.floor(last[0]/311))voice(390,820,.6,.035)
  if(!last)return
  for(let i of [5,6])if(Math.floor(s[i][6]/20)>Math.floor(last[i][6]/20))play(s[i][3]===2?'climb':'step')
  if(Math.floor(s[0]/217)>Math.floor(last[0]/217))voice(1650+Math.random()*600,850,.39,.013)
+}
+
+// Short brass pickup cue with a bright attack.
+function trumpet(){
+ if(!ctx)return
+ for(const [i,hz] of [392,523,659,784].entries()){
+  const t=ctx.currentTime+i*.115,o=ctx.createOscillator(),g=ctx.createGain()
+  o.type='sawtooth';o.frequency.value=hz
+  g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.044,t+.02)
+  g.gain.exponentialRampToValueAtTime(.001,t+(i===3?.65:.15))
+  o.connect(g);g.connect(bus);o.start(t);o.stop(t+.7)
+ }
 }

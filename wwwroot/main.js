@@ -13,7 +13,7 @@ const [,buildUtc]=await Promise.all([Blazor.start(),ready])
 const buildLabel='Build date: '+buildUtc
 const call=(name,...args)=>DotNet.invokeMethod('Jungle',name,...args)
 const paint=await jungle(c,call('Terrain'))
-let keys=new Set(),tab=null,paused=false,debug=false,cam=0,last=performance.now(),debt=0,mean=16.67,s
+let keys=new Set(),tab=null,paused=false,debug=false,cy=0,idle=true,cam=0,last=performance.now(),debt=0,mean=16.67,s
 function advance(n,cmd=''){
  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
  let next=call('Frame',n,axis('ArrowRight','ArrowLeft'),axis('ArrowUp','ArrowDown'),cmd)
@@ -35,9 +35,10 @@ function hold(now){
 }
 canvas.focus()
 canvas.onclick=e=>{
- audio.enable();canvas.focus()
+ audio.enable();canvas.focus();idle=false
  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.x)*640/r.width
- if((e.clientY-r.y)*360/r.height<40&&x>574){
+ if(!paused&&x>=440&&x<=470&&(e.clientY-r.y)*360/r.height<40)advance(0,"mode")
+ else if((e.clientY-r.y)*360/r.height<40&&x>574){
   if(x<605)audio.mute();else fullscreen()
  }else if(paused)pause()
 }
@@ -50,10 +51,10 @@ onkeydown=e=>{
  if(!['Tab','Space','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','KeyE','KeyR','Escape','F11','F3','KeyM'].includes(k))return
  e.preventDefault()
  if(e.repeat||keys.has(k))return
- keys.add(k);audio.enable()
+ idle=false;keys.add(k);audio.enable()
  if(k==='Tab')tab=performance.now()
  if(k==='Escape')pause()
- if(k==='KeyR'){clear();cam=debt=0;paused=debug=false;canvas.focus();advance(0,'reset')}
+ if(k==='KeyR'){clear();cy=cam=debt=0;paused=debug=false;canvas.focus();advance(0,'reset')}
  if(k==='F3')debug=!debug
  if(k==='F11')fullscreen()
  if(k==='KeyM')audio.mute()
@@ -69,16 +70,17 @@ onkeyup=e=>{
 }
 function frame(now){
  const dt=Math.max(0,now-last);last=now;mean+=.05*(dt-mean)
- if(!paused){
+ if(!paused&&!idle){
   hold(now)
   debt+=Math.min(dt,250)*.06
   let n=Math.floor(debt);debt-=n
   if(n)advance(n)
-  const [x,,face]=s[5+s[1]],goal=Math.max(0,Math.min(1280,x-320+face*76))
+  const [x,y,face]=s[5+s[1]],goal=Math.max(0,Math.min(5000,x-320+face*76))
+  cy+=(y-282-cy)*(1-Math.exp(-dt*.009))
   cam+=(goal-cam)*(1-Math.exp(-dt*.007))
  }
- paint(s,Math.round(cam))
- hud(c,s,{paused,now,muted:audio.muted,progress:tab===null?0:(now-tab)/500,stats:debug&&Math.round(1000/mean)+' FPS   '+mean.toFixed(1)+' ms'})
+ paint(s,Math.round(cam),Math.round(cy))
+ hud(c,s,{paused,idle,now,muted:audio.muted,progress:tab===null?0:(now-tab)/500,stats:debug&&Math.round(1000/mean)+' FPS   '+mean.toFixed(1)+' ms'})
  // Temporary development overlay. Draw after the HUD, below the hint strip.
  c.save()
  c.font='10px monospace'
