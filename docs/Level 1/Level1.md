@@ -6,7 +6,7 @@
 
 **Target** — About 30 minutes on a first playthrough. All playable scenes take place outdoors in the jungle. Len and Zeke arrive fully equipped and unarmed. The player wins by completing the investigation.
 
-The mission, setting, equipment, control model, absence of timing challenges and scripted outcome are settled. The puzzle sequence below is the working design for the first map and playtest.
+The mission, setting, equipment, control model, absence of timing challenges and scripted outcome are settled. Screens 05–07 are approved for production design. Other screen layouts remain open to refinement during mapping and playtesting.
 
 ## Where the game fits into the film
 
@@ -84,7 +84,19 @@ Use continuous horizontal and vertical scrolling in a single side-on world. Numb
 
 Prototype scroll rates relative to the terrain. HUD 0%, sky 5%, distant facility and mountains 10%, canopy 25%, middle vegetation 50%, playable objects 100%, foreground foliage 120%. Keep foreground leaves clear of clues. Build reusable layers and terrain tiles rather than joining flattened mockups. Try 32-pixel tiles and 64-pixel explorers at 640 × 360 before locking scale.
 
-Use Screen 01 treatment B's mid-1990s VGA look. Frame the bright grassy trail with saturated ferns, orange fiddleheads and gnarled trees against hazy turquoise flat-topped canopies. Carry landmarks across viewport edges. Intertwined vines with red flowers indicate Len can cut them. Keep climbable vines visually distinct. A seedling emblem identifies agricultural equipment.
+Use Screen 01 treatment B's mid-1990s VGA look. Frame the bright grassy trail with saturated ferns, orange fiddleheads and gnarled trees against hazy turquoise flat-topped canopies. Carry landmarks across viewport edges. 
+### Visual conventions
+
+Every apparent route must be playable. Reserve these cues for their stated purposes throughout the level.
+
+| Cue | Meaning |
+| --- | --- |
+| Golden braided vine | Climbable once free. Show any physical obstruction clearly. |
+| Vine with red flowers | Len can cut it. |
+| Wooden anchor post | Len can attach his rope. |
+| Agricultural seedling emblem | Zeke can scan the equipment. |
+| Bright grassy surface | Walkable terrain. |
+| Desaturated distant scenery | Background only. Avoid paths that appear to lead into depth. |
 
 ### Route plan
 
@@ -129,13 +141,27 @@ Three mounds look alike. Randomly choose exactly one to contain the device at th
 
 **3. The Broken Bridge · Len · 30 seconds**
 
-A collapsed bridge leaves anchors on opposite banks. Use Len's rope at the near anchor. Both explorers cross automatically once the line is secure.
+**Screen 05 · Narrow Ravine · 2,500 points.** Show broken bridge remnants and a wooden anchor post on each bank. Zeke can examine the opposite anchor. Len uses E at the near post to rig the crossing. Show a foot rope and hand line in the solved state. Both explorers cross automatically in either direction. Leave the crossing in place for backtracking.
 
 **4. The First Separation · Both · 1 minute**
 
-A fallen trunk pins a climbing vine. Turn Follow off, have Len lift the trunk, then tap Tab so Zeke can pull the vine free. The vine stays available. Release the trunk, regroup and climb.
+**Screen 06 · Fallen Timber · 2,500 points.** Leave room for both explorers on the level approach east of the ravine. A golden braided vine descends from a root on the upper ledge. Its lower end must visibly disappear beneath the trunk. Show the pinning point clearly enough that the player understands why the vine cannot yet be climbed.
+
+1. Bring Len to the trunk. Hold Tab for 500 ms to set **FOLLOW OFF** if needed.
+2. Press E once. Len lifts and braces the trunk indefinitely.
+3. Tap Tab to control Zeke. Approach the vine and press E to pull it free.
+4. Switch back to Len and press E to lower the trunk. The freed vine remains accessible.
+5. Restore **FOLLOW ON** and climb. Both explorers reach the upper plateau at Screen 07.
+
+> **Len:** I'll lift it. You pull it out.  
+> **Zeke:** What happens if you let go?  
+> **Len:** Don't take all day.
+
+The last line is a joke. There is no deadline. Lowering the trunk early leaves the puzzle safely retryable. A reunion request cannot automatically release the brace.
 
 ### Act II — The Living Forest
+
+**Screen 07 · Giant Fern Valley.** Give both explorers a safe breather on the plateau. No puzzle or immediate hazard. Familiar ferns give way to enormous unfurling fronds. Show spores drifting through sunbeams and subtle movement in the distant canopy. Introduce unfamiliar animal calls and let the first sound of running water lead east toward the diverted spring on Screen 08.
 
 Open the canopy above giant plants and broad pools. Let the player discover how the ecosystem works. Introduce damaged agricultural equipment along the trail.
 
@@ -244,8 +270,8 @@ Return to the film's dialogue, preferably using the original voices. Zeke pauses
 
 ## Next design pass
 
-- Next, draw 05–07 in one side elevation. Connect the repaired ravine to Fallen Timber and the first separation. Verify that 06 teaches cooperation safely and both explorers can reach 07.
+- Draw Screens 07–11 in one continuous side elevation. Carry the fern plateau into the diverted spring, flowering ascent and first lethal choice. Show the optional upper canopy route to the Hawaiian pants and its return before the counterweight puzzle.
 - Define access to the map and mission log, assisted movement, blocked reunion feedback and the exact clues for puzzles 10 and 13.
-- Prototype the first separation and waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
+- Test the production Fallen Timber layout against the prototype and prototype the waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
 - Test 03–05 at gameplay zoom. Show the ladder entrances before revealing the skateboard. Verify the cuttable vines and both climbable ladders read clearly in motion.
 - Test the shift from jungle ambience to silence, scanner sounds, mode cues and the transition into the original dialogue.
