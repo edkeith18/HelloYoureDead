@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.JSInterop;
 
 var host = WebAssemblyHostBuilder.CreateDefault(args).Build();
-await host.Services.GetRequiredService<IJSRuntime>().InvokeVoidAsync("jungleReady");
+await host.Services.GetRequiredService<IJSRuntime>().InvokeVoidAsync("jungleReady", BuildStamp.Utc);
 await host.RunAsync();
 
 static class Trail
