@@ -4,6 +4,12 @@ const assert=require('node:assert/strict')
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
  const p=await browser.newPage({viewport:{width:640,height:360}})
  await p.addInitScript(()=>{
+   const draw=CanvasRenderingContext2D.prototype.fillText
+   window.stamps=[]
+   CanvasRenderingContext2D.prototype.fillText=function(label,x,y,...args){
+     if(String(label).startsWith('Build date: '))window.stamps.push([label,x,y,this.textAlign])
+     return draw.call(this,label,x,y,...args)
+   }
    const raf=window.requestAnimationFrame
    window.requestAnimationFrame=cb=>{
      if(cb.name!=='frame')return raf.call(window,cb)
@@ -46,6 +52,10 @@ const assert=require('node:assert/strict')
  await key.down('Tab');await run();await key.up('Tab')
  await move('ArrowRight',100);await move('ArrowUp',70);await move('ArrowRight',75)
  assert((await run())[10]);await shot('summit')
+ const stamps=await p.evaluate(()=>window.stamps)
+ assert(stamps.length>1)
+ assert.match(stamps[0][0],/^Build date: \d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d UTC$/)
+ assert(stamps.every(([label,x,y,align])=>label===stamps[0][0]&&x===634&&y===356&&align==='right'))
  console.log('30/60/120 Hz, pause flash and traversal passed')
  await browser.close()
 })().catch(e=>{console.error(e);process.exit(1)})

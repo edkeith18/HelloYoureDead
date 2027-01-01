@@ -49,3 +49,19 @@ See [game-wide rules](GameDesign.md#lives-and-level-restarts) and [Level 1 scori
 | Tease the science facility without making it a destination | Len and Zeke never reach it. Lobo's approach in Level 3 pays off the earlier sighting. |
 
 Resume with [the route plan](Level%201/Level1.md#route-plan) and [next design pass](Level%201/Level1.md#next-design-pass). Screen placements and scrolling ratios are working values. The earlier death-free rule remains superseded by the five warned hazards.
+
+## 2027-01-01 — Production HUD and companion controls
+
+The [approved faceplate](GameDesign.md#persistent-hud) supersedes the December silver VHS badge and stacked mode labels. Keep the VCR styling. Use yellow HAMMER alone between two hazard stripes to retain the original production identity at small scale.
+
+A player can understand FOLLOW ON or FOLLOW OFF before learning the explorers' names. The yellow pointer identifies the controlled explorer. The low-profile slider, digital wording and color all convey the companion state. A tap still switches explorers. A 500 ms hold or slider click toggles following.
+
+The proof-of-concept screenshots show the earlier design. Follow the [current interaction table](Level%201/Level1.md#visible-feedback) for implementation and testing.
+
+## 2027-01-01 — Screens 05–07 approved
+
+The repaired rope crossing stays usable in both directions. Fallen Timber teaches the first separation without time pressure. Draw the golden vine visibly pinned beneath the trunk so the solution follows from the scene. The dialogue's apparent urgency has no mechanical effect.
+
+Start Act II with a safe plateau. Let the player hear the water before seeing the spring. Apply the [visual conventions](Level%201/Level1.md#visual-conventions) consistently so players can recognize usable objects as the forest changes.
+
+The next panorama spans 07–11. Reuse 07 as the shared landmark between compositions.

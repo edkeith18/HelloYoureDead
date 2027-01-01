@@ -6,7 +6,7 @@
 
 **Target** — About 30 minutes on a first playthrough. All playable scenes take place outdoors in the jungle. Len and Zeke arrive fully equipped and unarmed. The player wins by completing the investigation.
 
-The mission, setting, equipment, control model, absence of timing challenges and scripted outcome are settled. The puzzle sequence below is the working design for the first map and playtest.
+The mission, setting, equipment, control model, absence of timing challenges and scripted outcome are settled. Screens 05–07 are approved for production design. Other screen layouts remain open to refinement during mapping and playtesting.
 
 ## Where the game fits into the film
 
@@ -39,6 +39,17 @@ Both can move, run, jump, climb, swim, carry objects and operate simple mechanis
 | Len, outdoorsman | Climbing rope, machete, physical strength | Secure a crossing, clear vegetation, lift or brace an obstacle. The machete is exclusively a tool. |
 | Zeke, scientist | Energy scanner, electronic map, technical expertise | Measure signals, record observations, diagnose and configure equipment. |
 
+### Approved character sheets
+
+Use these sheets for sprite art. They supersede earlier mockups and prototype sprites. Both explorers are 15. Start with the right-facing profiles and walking poses. At 640×360, check that players can tell them apart without the yellow control pointer.
+
+| [Len · full sheet](Len.png) | [Zeke · full sheet](Zeke.png) |
+| --- | --- |
+| ![Len turnaround and palette](Len.png) | ![Zeke turnaround and palette](Zeke.png) |
+| Thick black hair, clean-shaven face, open sand-colored field jacket with flap pockets and light trousers. | Curtain of sandy blond hair, dark blazer, open white shirt, dark trousers and a watch on his left wrist. |
+
+The sheets show the base costumes. Use the equipment table above for action poses.
+
 ## Controls
 
 | Input | Effect |
@@ -48,21 +59,29 @@ Both can move, run, jump, climb, swim, carry objects and operate simple mechanis
 | Space | Jump with assistance |
 | E | Use the active explorer's appropriate tool or perform the indicated action |
 | Tab, tap | Switch explorer and move the camera to him. Preserve the current mode. |
-| Tab, hold | Toggle Follow and Independent. Keep control of the same explorer. |
+| Tab, hold | Toggle FOLLOW ON / FOLLOW OFF. Keep control of the same explorer. |
+| Click the HUD slider | Toggle Follow once, retaining the active explorer. |
 
 Use a single press of E to begin sustained work such as lifting a trunk. The action persists while the other explorer moves. Provide a clear release action. Never require holding E while pressing Tab.
 
 ### Companion behavior
 
-**FOLLOW** is the default. The inactive explorer follows the leader across all available terrain. Tapping Tab exchanges their roles.
+**FOLLOW ON** is the default. The inactive explorer follows the leader across all available terrain. Tapping Tab exchanges their roles.
 
-**INDEPENDENT** leaves each explorer where the player last placed him, including any ongoing work. Switching moves the camera between them. Returning to Follow calls the companion along a traversable route. If releasing an action would trap someone, explain what still needs securing and keep the explorers safely separated.
+**FOLLOW OFF** leaves each explorer where the player last placed him, including any ongoing work. Switching moves the camera between them. Returning to Follow calls the companion along a traversable route. If releasing an action would trap someone, explain what still needs securing and keep the explorers safely separated.
 
 ### Visible feedback
 
-Always display **FOLLOW** or **INDEPENDENT** in full. Proposed treatment uses an opaque upper-right panel, green linked figures for Follow and amber separated figures for Independent. Show a brief message naming the companion and his action when the mode changes.
+Use the [approved VCR panel](../GameDesign.md#persistent-hud). Keep the yellow pointer above the controlled explorer. The slider reports the companion setting. The pointer reports who moves.
 
-Prototype a half-second hold with a progress bar. Releasing early switches once. Reaching the threshold toggles once, and releasing afterward does nothing. Ignore key repeat. A mode change is never time-critical. Test Tab handling with the game focused and preserve a way to leave keyboard capture.
+| Input | Expected result |
+| --- | --- |
+| Release Tab before 500 ms | Switch explorer once. Leave the slider and label alone. |
+| Hold Tab for 500 ms | Toggle once at the threshold. Ignore repeat events and the eventual release. |
+| Click the slider | Use the same toggle logic as a completed hold. |
+| Request Follow while a brace is essential | Keep the brace and FOLLOW OFF. Explain how to secure the route. Never release a hazard automatically. |
+
+During a hold, show slight pressure on the cap. On a successful toggle snap it to the other stop and play one mechanical click when sound is enabled. Synchronize the position, digital label and brief transition message. Use exactly **FOLLOW ON** or **FOLLOW OFF** for the message. Remove character-name announcements such as “Len stays here” and reserve “Independent” for internal use. Test both inputs with either explorer active and at native resolution.
 
 ## Geography — B+
 
@@ -76,11 +95,23 @@ Use continuous horizontal and vertical scrolling in a single side-on world. Numb
 
 Prototype scroll rates relative to the terrain. HUD 0%, sky 5%, distant facility and mountains 10%, canopy 25%, middle vegetation 50%, playable objects 100%, foreground foliage 120%. Keep foreground leaves clear of clues. Build reusable layers and terrain tiles rather than joining flattened mockups. Try 32-pixel tiles and 64-pixel explorers at 640 × 360 before locking scale.
 
-Use Screen 01 treatment B's mid-1990s VGA look. Frame the bright grassy trail with saturated ferns, orange fiddleheads and gnarled trees against hazy turquoise flat-topped canopies. Carry landmarks across viewport edges. Intertwined vines with red flowers indicate Len can cut them. Keep climbable vines visually distinct. A seedling emblem identifies agricultural equipment.
+Use Screen 01 treatment B's mid-1990s VGA look. Frame the bright grassy trail with saturated ferns, orange fiddleheads and gnarled trees against hazy turquoise flat-topped canopies. Carry landmarks across viewport edges. 
+### Visual conventions
+
+Every apparent route must be playable. Reserve these cues for their stated purposes throughout the level.
+
+| Cue | Meaning |
+| --- | --- |
+| Golden braided vine | Climbable once free. Show any physical obstruction clearly. |
+| Vine with red flowers | Len can cut it. |
+| Wooden anchor post | Len can attach his rope. |
+| Agricultural seedling emblem | Zeke can scan the equipment. |
+| Bright grassy surface | Walkable terrain. |
+| Desaturated distant scenery | Background only. Avoid paths that appear to lead into depth. |
 
 ### Route plan
 
-The first map uses roughly 25 screen widths and up to four elevations. Numbers are locations, not a required visit order. Optional artifact loops rejoin the main route. Do not let shortcuts bypass unsolved puzzles.
+The first map uses roughly 25 screen widths and up to four elevations. Numbers are locations, not a required visit order. Optional Prop loops rejoin the main route. Do not let shortcuts bypass unsolved puzzles.
 
 | Act and light | Working layout |
 | --- | --- |
@@ -121,13 +152,27 @@ Three mounds look alike. Randomly choose exactly one to contain the device at th
 
 **3. The Broken Bridge · Len · 30 seconds**
 
-A collapsed bridge leaves anchors on opposite banks. Use Len's rope at the near anchor. Both explorers cross automatically once the line is secure.
+**Screen 05 · Narrow Ravine · 2,500 points.** Show broken bridge remnants and a wooden anchor post on each bank. Zeke can examine the opposite anchor. Len uses E at the near post to rig the crossing. Show a foot rope and hand line in the solved state. Both explorers cross automatically in either direction. Leave the crossing in place for backtracking.
 
 **4. The First Separation · Both · 1 minute**
 
-A fallen trunk pins a climbing vine. Enter Independent mode, have Len lift the trunk, then tap Tab so Zeke can pull the vine free. The vine stays available. Release the trunk, regroup and climb.
+**Screen 06 · Fallen Timber · 2,500 points.** Leave room for both explorers on the level approach east of the ravine. A golden braided vine descends from a root on the upper ledge. Its lower end must visibly disappear beneath the trunk. Show the pinning point clearly enough that the player understands why the vine cannot yet be climbed.
+
+1. Bring Len to the trunk. Hold Tab for 500 ms to set **FOLLOW OFF** if needed.
+2. Press E once. Len lifts and braces the trunk indefinitely.
+3. Tap Tab to control Zeke. Approach the vine and press E to pull it free.
+4. Switch back to Len and press E to lower the trunk. The freed vine remains accessible.
+5. Restore **FOLLOW ON** and climb. Both explorers reach the upper plateau at Screen 07.
+
+> **Len:** I'll lift it. You pull it out.  
+> **Zeke:** What happens if you let go?  
+> **Len:** Don't take all day.
+
+The last line is a joke. There is no deadline. Lowering the trunk early leaves the puzzle safely retryable. A reunion request cannot automatically release the brace.
 
 ### Act II — The Living Forest
+
+**Screen 07 · Giant Fern Valley.** Give both explorers a safe breather on the plateau. No puzzle or immediate hazard. Familiar ferns give way to enormous unfurling fronds. Show spores drifting through sunbeams and subtle movement in the distant canopy. Introduce unfamiliar animal calls and let the first sound of running water lead east toward the diverted spring on Screen 08.
 
 Open the canopy above giant plants and broad pools. Let the player discover how the ecosystem works. Introduce damaged agricultural equipment along the trail.
 
@@ -209,20 +254,24 @@ Show a brief contextual epitaph, deduct one shared life and apply the [restart r
 | Act II | Puzzles 5–8 at 6,000 each | 24,000 |
 | Act III | Puzzles 9–12 at 10,000 each | 40,000 |
 | Act IV | Puzzle 13 at 11,000 and puzzle 14 at 15,000 | 26,000 |
-| Exploration | Five unique artifacts at 5,000 each | 25,000 |
+| Exploration | Five unique Props at 5,000 each | 25,000 |
 | Survival | No player-caused death on this level across all attempts | 25,000 |
 | Time | Exponential bonus | 100,000 |
 | **Total** | | **250,000** |
 
-Award each puzzle and artifact once per attempt. On death discard attempt points and reset collections. The survival award stays lost for this level. A clean retry can therefore earn at most 225,000.
+Award each puzzle and Prop once per attempt. On death discard attempt points and reset collections. The survival award stays lost for this level. A clean retry can therefore earn at most 225,000.
 
-For elapsed gameplay minutes `t`, test `floor(100000 × exp(-k × max(0, t - T)))`. The illustrative values `T = 8` minutes and `k = 0.12` per minute are provisional. Measure the fastest reproducible route with all five artifacts before setting the full-bonus threshold. Use unrounded elapsed time. There is no timeout.
+For elapsed gameplay minutes `t`, test `floor(100000 × exp(-k × max(0, t - T)))`. The illustrative values `T = 8` minutes and `k = 0.12` per minute are provisional. Measure the fastest reproducible route with all five Props before setting the full-bonus threshold. Use unrounded elapsed time. There is no timeout.
 
-### Hammer artifacts
+### Hammer Props
 
-Hide each item in a distinct optional area accessible without precision movement. Either explorer can collect it. Play a short sound, show a close-up with the production title underneath and update the counter, for example **HAMMER ARTIFACTS 3/5**. All five are needed for perfection. Ed will supply reference assets.
+Hide each item in a distinct optional area accessible without precision movement. Either explorer can collect it. On pickup, sound a victorious trumpet. Zoom the Prop to half the screen height, spin it rapidly and tuck it into The Movie Bag. Show the Prop and production together, for example **Found Hammer Prop: Hawaiian pants from Vacation Hell**.
 
-| Artifact | Hammer production |
+Keep The Movie Bag fixed at upper left, with a little space below the VCR panel. Draw it about character size on a transparent background. Angle the right end away from the viewer, then rotate the bag 10° counterclockwise as viewed from its right end. Keep the counter level and legible, for example **01/05 Props**.
+
+The original bag is a floppy brown nylon duffel about four feet long and one foot across, with no rigid supports. Draw six fill states from collapsed to full. Update the count and fullness together when the Prop lands. Reset both on a level restart. All five are needed for perfection. Ed will supply reference assets.
+
+| Prop | Hammer production |
 | --- | --- |
 | Skateboard | *Sidewalk Surphin' Mania* |
 | Hawaiian pants | *Vacation Hell* |
@@ -236,8 +285,8 @@ Return to the film's dialogue, preferably using the original voices. Zeke pauses
 
 ## Next design pass
 
-- Next, draw 05–07 in one side elevation. Connect the repaired ravine to Fallen Timber and the first separation. Verify that 06 teaches cooperation safely and both explorers can reach 07.
+- Draw Screens 07–11 in one continuous side elevation. Vary the rock formations along the route while keeping usable surfaces recognizable. Carry the fern plateau into the diverted spring, flowering ascent and first lethal choice. Show the optional upper canopy route to the Hawaiian pants and its return before the counterweight puzzle.
 - Define access to the map and mission log, assisted movement, blocked reunion feedback and the exact clues for puzzles 10 and 13.
-- Prototype the first separation and waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
+- Test the production Fallen Timber layout against the prototype and prototype the waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
 - Test 03–05 at gameplay zoom. Show the ladder entrances before revealing the skateboard. Verify the cuttable vines and both climbable ladders read clearly in motion.
 - Test the shift from jungle ambience to silence, scanner sounds, mode cues and the transition into the original dialogue.

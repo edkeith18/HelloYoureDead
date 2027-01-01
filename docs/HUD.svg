@@ -1,0 +1,22 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1280" height="180" viewBox="0 0 640 90">
+<title>HAMMER faceplate with Follow on and off</title>
+<defs>
+<linearGradient id="steel"><stop stop-color="#66717b"/><stop offset=".45" stop-color="#e2ded2"/><stop offset="1" stop-color="#646872"/></linearGradient>
+<pattern id="stripe" width="10" height="5" patternUnits="userSpaceOnUse"><path d="M-5 5L0 0H6L1 5M5 5L10 0H16L11 5" fill="#ffcb16"/></pattern>
+<g id="panel">
+<path fill="#0a1017" stroke="#657381" d="M.5 1H639V39H.5Z"/>
+<path stroke="#384550" d="M86 3V37M226 3V37M324 3V37M436 3V37M566 3V37M603 3V37"/>
+<path fill="url(#stripe)" d="M7 5H79V10H7ZM7 30H79V35H7Z"/>
+<text x="43" y="26" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" textLength="72" lengthAdjust="spacingAndGlyphs" fill="#ffcb16">HAMMER</text>
+<path transform="translate(96 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(114 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(132 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(150 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(168 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(186 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/><path transform="translate(204 10)" fill="none" stroke="#3aeaff" stroke-width="2" d="M2 0H11L13 2V18L11 20H2L0 18V2Z"/>
+<path transform="translate(243 20)" fill="#ffba42" d="M0 10L-10 0V-6H-7V-9H-2V-6H2V-9H7V-6H10V0Z"/><path transform="translate(275 20)" fill="#ffba42" d="M0 10L-10 0V-6H-7V-9H-2V-6H2V-9H7V-6H10V0Z"/><path transform="translate(307 20)" fill="#ffba42" d="M0 10L-10 0V-6H-7V-9H-2V-6H2V-9H7V-6H10V0Z"/>
+<path fill="#57f6bf" d="M332 11L345 20L332 29Z"/>
+<text x="351" y="29" fill="#57f6bf" font-family="monospace" font-size="25">00:00</text>
+<rect x="445" y="4" width="20" height="32" rx="2" fill="#525862" stroke="url(#steel)"/>
+<rect x="449" y="6" width="12" height="28" rx="6" fill="#010305"/>
+<path fill="#dae7e9" d="M574 17H578L584 12V28L578 23H574Z"/>
+<path fill="none" stroke="#dae7e9" stroke-width="1.5" d="M588 14Q595 20 588 26M612 17V11H618M625 11H631V17M631 23V29H625M618 29H612V23"/>
+</g></defs>
+<g transform="translate(0 0)"><use xlink:href="#panel"/><circle cx="455" cy="12" r="5.5" stroke="url(#steel)" stroke-width="1.8" fill="#20252b"/><text x="515" y="26" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15" fill="#70ff44">FOLLOW ON</text></g>
+<g transform="translate(0 50)"><use xlink:href="#panel"/><circle cx="455" cy="28" r="5.5" stroke="url(#steel)" stroke-width="1.8" fill="#20252b"/><text x="515" y="26" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15" fill="#ffb324">FOLLOW OFF</text></g>
+</svg>
