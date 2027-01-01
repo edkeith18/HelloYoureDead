@@ -39,6 +39,17 @@ Both can move, run, jump, climb, swim, carry objects and operate simple mechanis
 | Len, outdoorsman | Climbing rope, machete, physical strength | Secure a crossing, clear vegetation, lift or brace an obstacle. The machete is exclusively a tool. |
 | Zeke, scientist | Energy scanner, electronic map, technical expertise | Measure signals, record observations, diagnose and configure equipment. |
 
+### Approved character sheets
+
+Use these sheets for sprite art. They supersede earlier mockups and prototype sprites. Both explorers are 15. Start with the right-facing profiles and walking poses. At 640×360, check that players can tell them apart without the yellow control pointer.
+
+| [Len · full sheet](Len.png) | [Zeke · full sheet](Zeke.png) |
+| --- | --- |
+| ![Len turnaround and palette](Len.png) | ![Zeke turnaround and palette](Zeke.png) |
+| Thick black hair, clean-shaven face, open sand-colored field jacket with flap pockets and light trousers. | Curtain of sandy blond hair, dark blazer, open white shirt, dark trousers and a watch on his left wrist. |
+
+The sheets show the base costumes. Use the equipment table above for action poses.
+
 ## Controls
 
 | Input | Effect |
@@ -100,7 +111,7 @@ Every apparent route must be playable. Reserve these cues for their stated purpo
 
 ### Route plan
 
-The first map uses roughly 25 screen widths and up to four elevations. Numbers are locations, not a required visit order. Optional artifact loops rejoin the main route. Do not let shortcuts bypass unsolved puzzles.
+The first map uses roughly 25 screen widths and up to four elevations. Numbers are locations, not a required visit order. Optional Prop loops rejoin the main route. Do not let shortcuts bypass unsolved puzzles.
 
 | Act and light | Working layout |
 | --- | --- |
@@ -243,20 +254,24 @@ Show a brief contextual epitaph, deduct one shared life and apply the [restart r
 | Act II | Puzzles 5–8 at 6,000 each | 24,000 |
 | Act III | Puzzles 9–12 at 10,000 each | 40,000 |
 | Act IV | Puzzle 13 at 11,000 and puzzle 14 at 15,000 | 26,000 |
-| Exploration | Five unique artifacts at 5,000 each | 25,000 |
+| Exploration | Five unique Props at 5,000 each | 25,000 |
 | Survival | No player-caused death on this level across all attempts | 25,000 |
 | Time | Exponential bonus | 100,000 |
 | **Total** | | **250,000** |
 
-Award each puzzle and artifact once per attempt. On death discard attempt points and reset collections. The survival award stays lost for this level. A clean retry can therefore earn at most 225,000.
+Award each puzzle and Prop once per attempt. On death discard attempt points and reset collections. The survival award stays lost for this level. A clean retry can therefore earn at most 225,000.
 
-For elapsed gameplay minutes `t`, test `floor(100000 × exp(-k × max(0, t - T)))`. The illustrative values `T = 8` minutes and `k = 0.12` per minute are provisional. Measure the fastest reproducible route with all five artifacts before setting the full-bonus threshold. Use unrounded elapsed time. There is no timeout.
+For elapsed gameplay minutes `t`, test `floor(100000 × exp(-k × max(0, t - T)))`. The illustrative values `T = 8` minutes and `k = 0.12` per minute are provisional. Measure the fastest reproducible route with all five Props before setting the full-bonus threshold. Use unrounded elapsed time. There is no timeout.
 
-### Hammer artifacts
+### Hammer Props
 
-Hide each item in a distinct optional area accessible without precision movement. Either explorer can collect it. Play a short sound, show a close-up with the production title underneath and update the counter, for example **HAMMER ARTIFACTS 3/5**. All five are needed for perfection. Ed will supply reference assets.
+Hide each item in a distinct optional area accessible without precision movement. Either explorer can collect it. On pickup, sound a victorious trumpet. Zoom the Prop to half the screen height, spin it rapidly and tuck it into The Movie Bag. Show the Prop and production together, for example **Found Hammer Prop: Hawaiian pants from Vacation Hell**.
 
-| Artifact | Hammer production |
+Keep The Movie Bag fixed at upper left, with a little space below the VCR panel. Draw it about character size on a transparent background. Angle the right end away from the viewer, then rotate the bag 10° counterclockwise as viewed from its right end. Keep the counter level and legible, for example **01/05 Props**.
+
+The original bag is a floppy brown nylon duffel about four feet long and one foot across, with no rigid supports. Draw six fill states from collapsed to full. Update the count and fullness together when the Prop lands. Reset both on a level restart. All five are needed for perfection. Ed will supply reference assets.
+
+| Prop | Hammer production |
 | --- | --- |
 | Skateboard | *Sidewalk Surphin' Mania* |
 | Hawaiian pants | *Vacation Hell* |
@@ -270,7 +285,7 @@ Return to the film's dialogue, preferably using the original voices. Zeke pauses
 
 ## Next design pass
 
-- Draw Screens 07–11 in one continuous side elevation. Carry the fern plateau into the diverted spring, flowering ascent and first lethal choice. Show the optional upper canopy route to the Hawaiian pants and its return before the counterweight puzzle.
+- Draw Screens 07–11 in one continuous side elevation. Vary the rock formations along the route while keeping usable surfaces recognizable. Carry the fern plateau into the diverted spring, flowering ascent and first lethal choice. Show the optional upper canopy route to the Hawaiian pants and its return before the counterweight puzzle.
 - Define access to the map and mission log, assisted movement, blocked reunion feedback and the exact clues for puzzles 10 and 13.
 - Test the production Fallen Timber layout against the prototype and prototype the waterfall before committing to camera distances. Verify that players can stop, switch, undo and regroup safely.
 - Test 03–05 at gameplay zoom. Show the ladder entrances before revealing the skateboard. Verify the cuttable vines and both climbable ladders read clearly in motion.
